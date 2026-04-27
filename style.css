@@ -4,26 +4,26 @@
     --bg-base: #050505;
     --bg-surface: #0f0f11;
     --bg-surface-hover: #18181b;
-    
+
     --text-primary: #f4f4f5;
     --text-secondary: #a1a1aa;
     --text-muted: #71717a;
-    
+
     --border-dim: #27272a;
     --border-light: #3f3f46;
-    
+
     --accent-blue: #3b82f6;
     --accent-blue-glow: rgba(59, 130, 246, 0.4);
-    
+
     --accent-purple: #8b5cf6;
     --accent-purple-glow: rgba(139, 92, 246, 0.4);
-    
+
     --accent-cyan: #06b6d4;
     --accent-cyan-glow: rgba(6, 182, 212, 0.4);
-    
+
     --accent-green: #10b981;
     --accent-green-glow: rgba(16, 185, 129, 0.4);
-    
+
     --accent-red: #f43f5e;
     --accent-red-glow: rgba(244, 63, 94, 0.4);
 }
@@ -46,7 +46,7 @@ body {
     min-height: 100vh;
     /* Grid Background Pattern with subtle animated neon glow */
     background-color: var(--bg-base);
-    background-image: 
+    background-image:
         radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.1), transparent 40%),
         radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1), transparent 40%),
         radial-gradient(circle at 50% 80%, rgba(6, 182, 212, 0.1), transparent 40%),
@@ -59,8 +59,13 @@ body {
 }
 
 @keyframes bgBreathe {
-    0% { background-position: 0% 0%, 0% 0%, 0% 0%, center center, center center; }
-    100% { background-position: 100% 100%, -50% 50%, 50% -50%, center center, center center; }
+    0% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, center center, center center;
+    }
+
+    100% {
+        background-position: 100% 100%, -50% 50%, 50% -50%, center center, center center;
+    }
 }
 
 /* Typography */
@@ -142,7 +147,9 @@ p {
 .hero::after {
     content: '';
     position: absolute;
-    bottom: 0; left: 0; right: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--border-light), transparent);
 }
@@ -150,19 +157,23 @@ p {
 .hero .glass-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border-dim);
-    border-radius: 8px; /* Sharp corners */
+    border-radius: 8px;
+    /* Sharp corners */
     padding: 5rem 3rem;
     max-width: 800px;
     width: 100%;
     position: relative;
     overflow: hidden;
-    box-shadow: 0 0 40px rgba(0,0,0,0.8);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
 }
 
 .hero .glass-panel::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; height: 2px;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
     background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
 }
 
@@ -192,9 +203,20 @@ p {
     transition: all 0.3s ease;
 }
 
-.tag-math { color: var(--accent-blue); border-color: rgba(59, 130, 246, 0.3); }
-.tag-level { color: var(--accent-purple); border-color: rgba(139, 92, 246, 0.3); }
-.tag-accent { color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.3); }
+.tag-math {
+    color: var(--accent-blue);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.tag-level {
+    color: var(--accent-purple);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.tag-accent {
+    color: var(--accent-cyan);
+    border-color: rgba(6, 182, 212, 0.3);
+}
 
 .tag:hover {
     background: var(--border-dim);
@@ -221,9 +243,17 @@ p {
 }
 
 @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(255,255,255, 0.1); }
-    70% { box-shadow: 0 0 0 10px rgba(255,255,255, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(255,255,255, 0); }
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
 }
 
 /* Navigation TOC */
@@ -241,7 +271,7 @@ p {
     border-radius: 8px;
     border: 1px solid var(--border-dim);
     flex-wrap: wrap;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
 }
 
 .toc-item {
@@ -256,7 +286,8 @@ p {
     border: 1px solid transparent;
 }
 
-.toc-item:hover, .toc-item.active {
+.toc-item:hover,
+.toc-item.active {
     color: var(--text-primary);
     background: var(--bg-surface);
     border-color: var(--border-light);
@@ -287,9 +318,23 @@ p {
     text-transform: uppercase;
 }
 
-.badge-primary { background: rgba(59, 130, 246, 0.1); color: var(--accent-blue); border: 1px solid var(--accent-blue); }
-.badge-secondary { background: rgba(16, 185, 129, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
-.badge-accent { background: rgba(139, 92, 246, 0.1); color: var(--accent-purple); border: 1px solid var(--accent-purple); }
+.badge-primary {
+    background: rgba(59, 130, 246, 0.1);
+    color: var(--accent-blue);
+    border: 1px solid var(--accent-blue);
+}
+
+.badge-secondary {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+}
+
+.badge-accent {
+    background: rgba(139, 92, 246, 0.1);
+    color: var(--accent-purple);
+    border: 1px solid var(--accent-purple);
+}
 
 /* Grid & Cards */
 .grid {
@@ -315,7 +360,10 @@ p {
 .glass::after {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
     border-radius: 6px;
     box-shadow: inset 0 0 0 1px transparent;
     transition: box-shadow 0.3s ease;
@@ -352,9 +400,20 @@ p {
 }
 
 /* Specific glows */
-#arithmetiques .glass:hover::after { box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.15); border: 1px solid var(--accent-blue); }
-#geometriques .glass:hover::after { box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.15); border: 1px solid var(--accent-green); }
-#comportement .glass:hover::after { box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.15); border: 1px solid var(--accent-purple); }
+#arithmetiques .glass:hover::after {
+    box-shadow: inset 0 0 20px rgba(59, 130, 246, 0.15);
+    border: 1px solid var(--accent-blue);
+}
+
+#geometriques .glass:hover::after {
+    box-shadow: inset 0 0 20px rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--accent-green);
+}
+
+#comportement .glass:hover::after {
+    box-shadow: inset 0 0 20px rgba(139, 92, 246, 0.15);
+    border: 1px solid var(--accent-purple);
+}
 
 /* Formulas */
 .formula-group {
@@ -379,7 +438,10 @@ p {
 .formula::before {
     content: '';
     position: absolute;
-    left: 0; top: 0; bottom: 0; width: 3px;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
     background: var(--border-light);
 }
 
@@ -486,55 +548,63 @@ footer {
 
 /* Responsive */
 @media (max-width: 768px) {
-    h1 { font-size: 2.2rem; }
-    h2 { font-size: 1.6rem; }
-    h3 { font-size: 1.2rem; }
-    
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+
     .hero {
         padding: 1rem;
     }
-    
+
     .hero .glass-panel {
         padding: 4rem 1.5rem 2rem 1.5rem;
     }
-    
+
     .header-tags {
         flex-direction: column;
         align-items: center;
         gap: 0.8rem;
     }
-    
+
     .comparison-table {
         grid-template-columns: 1fr;
         gap: 1.5rem;
     }
-    
+
     .section-title {
         flex-direction: column;
         align-items: flex-start;
         gap: 0.8rem;
     }
-    
+
     .toc {
         flex-direction: column;
         text-align: center;
         gap: 0.5rem;
     }
-    
+
     .sum-formula code {
         font-size: 1rem;
         flex-wrap: wrap;
         justify-content: center;
     }
-    
+
     .formula code {
         font-size: 1.1rem;
     }
-    
+
     .glass {
         padding: 1.5rem;
     }
-    
+
     /* Ensure top buttons don't overlap on very small screens */
     .hero .tag[style*="position: absolute"] {
         top: 0.5rem !important;
@@ -553,7 +623,7 @@ body.light-mode {
     --text-muted: #a1a1aa;
     --border-dim: #e4e4e7;
     --border-light: #d4d4d8;
-    background-image: linear-gradient(rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
 }
 
 body.light-mode h1 {
@@ -563,12 +633,12 @@ body.light-mode h1 {
 }
 
 body.light-mode .hero .glass-panel {
-    box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
 }
 
 body.light-mode .toc {
-    background: rgba(255,255,255,0.9);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
 }
 
 body.light-mode .tag {
